@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GT Unlock — OnlineGDB Copy Paste",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Unlock copy, paste, and text selection on OnlineGDB assignment pages. Paste to editor & terminal with one click.",
   "permissions": ["activeTab", "clipboardRead", "clipboardWrite", "storage"],
   "icons": {

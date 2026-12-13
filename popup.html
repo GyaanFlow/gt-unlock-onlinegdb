@@ -38,6 +38,7 @@
     .header .title-group { flex: 1; }
     .header h1 { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -.3px; }
     .header .subtitle { font-size: 11px; color: #8892b0; margin-top: 2px; }
+    .header .ver { font-size: 9px; color: #4a5580; margin-top: 1px; }
 
     .toggle-section {
       padding: 16px 20px;
@@ -98,7 +99,7 @@
       padding: 14px 20px;
     }
 
-    .shortcuts h2 {
+    .shortcuts h2, .features h2 {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: .8px;
@@ -111,7 +112,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px solid rgba(255,255,255,.04);
     }
     .shortcut-row:last-child { border-bottom: none; }
@@ -137,6 +138,7 @@
     .icon-copy { background: rgba(39,174,96,.15); }
     .icon-paste { background: rgba(41,128,185,.15); }
     .icon-term { background: rgba(142,68,173,.15); }
+    .icon-debug { background: rgba(241,196,15,.15); }
 
     .kbd {
       display: inline-flex;
@@ -160,15 +162,6 @@
       border-top: 1px solid rgba(255,255,255,.06);
     }
 
-    .features h2 {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .8px;
-      color: #6a7395;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
     .feature-list {
       display: flex;
       flex-wrap: wrap;
@@ -186,7 +179,7 @@
     }
 
     .footer {
-      padding: 12px 20px;
+      padding: 10px 20px;
       text-align: center;
       border-top: 1px solid rgba(255,255,255,.06);
     }
@@ -201,10 +194,11 @@
 <body>
 
   <div class="header">
-    <div class="logo">🔓</div>
+    <div class="logo">&#x1F513;</div>
     <div class="title-group">
       <h1>GT Unlock</h1>
-      <div class="subtitle">OnlineGDB Copy & Paste Unlocker</div>
+      <div class="subtitle">OnlineGDB Copy &amp; Paste Unlocker</div>
+      <div class="ver">v2.0.0 &mdash; Advanced Edition</div>
     </div>
   </div>
 
@@ -224,7 +218,7 @@
 
     <div class="shortcut-row">
       <div class="action">
-        <div class="icon icon-copy">📋</div>
+        <div class="icon icon-copy">&#x1F4CB;</div>
         Copy Output
       </div>
       <div class="kbd"><span>Ctrl</span>+<span>Shift</span>+<span>C</span></div>
@@ -232,7 +226,7 @@
 
     <div class="shortcut-row">
       <div class="action">
-        <div class="icon icon-paste">📌</div>
+        <div class="icon icon-paste">&#x1F4CC;</div>
         Paste to Editor
       </div>
       <div class="kbd"><span>Ctrl</span>+<span>Shift</span>+<span>V</span></div>
@@ -240,23 +234,36 @@
 
     <div class="shortcut-row">
       <div class="action">
-        <div class="icon icon-term">⌨️</div>
+        <div class="icon icon-term">&#x2328;&#xFE0F;</div>
         Paste to Terminal
       </div>
       <div class="kbd"><span>Ctrl</span>+<span>Shift</span>+<span>B</span></div>
+    </div>
+
+    <div class="shortcut-row">
+      <div class="action">
+        <div class="icon icon-debug">&#x1F41B;</div>
+        Toggle Debug
+      </div>
+      <div class="kbd"><span>Ctrl</span>+<span>Shift</span>+<span>D</span></div>
     </div>
   </div>
 
   <div class="features">
     <h2>Features</h2>
     <div class="feature-list">
-      <span class="feature-tag">✅ Text Selection</span>
-      <span class="feature-tag">✅ Right-Click Menu</span>
-      <span class="feature-tag">✅ Ctrl+C on Questions</span>
-      <span class="feature-tag">✅ Paste to Ace Editor</span>
-      <span class="feature-tag">✅ Paste to xterm.js</span>
-      <span class="feature-tag">✅ Copy Terminal Output</span>
-      <span class="feature-tag">✅ Auto Re-unlock</span>
+      <span class="feature-tag">Text Selection</span>
+      <span class="feature-tag">Right-Click Menu</span>
+      <span class="feature-tag">Ctrl+C on Questions</span>
+      <span class="feature-tag">Paste to Ace Editor</span>
+      <span class="feature-tag">Paste to xterm.js</span>
+      <span class="feature-tag">Copy Terminal Output</span>
+      <span class="feature-tag">Auto Re-unlock</span>
+      <span class="feature-tag">Self-Healing DOM</span>
+      <span class="feature-tag">Deep Iframe Scan</span>
+      <span class="feature-tag">Draggable Toolbar</span>
+      <span class="feature-tag">Paste History</span>
+      <span class="feature-tag">Session Stats</span>
     </div>
   </div>
 
