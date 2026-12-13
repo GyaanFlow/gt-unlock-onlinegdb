@@ -1,62 +1,96 @@
-# GT Unlock — Console Script (for Firefox and manual use)
+# GT Unlock — Console Script & Userscript Guide
 
-If you can't install the extension (Firefox, restricted environment, etc.), you can paste this script into the browser console on any OnlineGDB assignment page.
+If you can't install the Chrome extension (Firefox, restricted environment, etc.), you can use the standalone script.
 
-## How to use
+## Option 1: Browser Console (quickest)
 
 1. Open the OnlineGDB assignment page.
 2. Press `F12` to open Developer Tools.
-3. Click the **Console** tab.
-4. Copy the entire script below and paste it in.
-5. Press `Enter`.
-6. The Copy Output, Paste to Editor, and Paste to Terminal buttons will appear at the bottom-right.
+3. Go to the **Console** tab.
+4. Copy the entire contents of [`scripts/console-script.js`](../scripts/console-script.js).
+5. Paste it into the console and press `Enter`.
+6. The floating toolbar appears at the bottom-right with Copy Output, Paste to Editor, and Paste to Terminal buttons.
 
-> You need to do this on every page refresh. For a persistent solution on Firefox, use [Tampermonkey](https://www.tampermonkey.net/) or [Greasemonkey](https://www.greasespot.net/) and wrap the script in a userscript header.
+> **Note:** You need to paste the script again every time you refresh the page.
 
-## The Script
+### What You Get
 
-Copy everything below:
+Same features as the extension (v2.0.0):
+- 8-method Ace editor detection
+- 8-method terminal paste
+- Deep recursive iframe scanning
+- Self-healing DOM
+- Paste retry cascade
+- Draggable toolbar
+- Session stats and paste history
+- Debug mode (Ctrl+Shift+D)
+- Power user API (`window.__gtUnlock`)
 
-```javascript
-// GT Unlock v1.0 — Console Script
-// Built by Gaurav Tomar (GT)
-// https://www.linkedin.com/in/gaurav-tomar-630b2a316
+The only difference: no popup toggle (there's no extension popup in console mode).
 
-// Paste this into the browser console (F12 > Console) on any OnlineGDB assignment page.
-// The full script is identical to content.js from the extension, minus the chrome.storage toggle.
-// Get the latest version from: https://github.com/GyaanFlow/gt-unlock-onlinegdb
-```
+---
 
-> **Note:** The full console script is the same as `content.js` in this repo, with the `chrome.storage` section removed. Copy `content.js`, remove lines 547–564 (the storage listener block), and it works as a standalone console script.
+## Option 2: Tampermonkey / Greasemonkey (persistent)
 
-## Tampermonkey / Greasemonkey Userscript
+This runs the script automatically on every OnlineGDB page — no pasting needed.
 
-To auto-run on every page load, create a new userscript with this header:
+### Setup
 
-```javascript
-// ==UserScript==
-// @name         GT Unlock — OnlineGDB
-// @namespace    https://github.com/GyaanFlow
-// @version      1.0.0
-// @description  Unlock copy, paste, text selection on OnlineGDB assignments
-// @author       Gaurav Tomar (GT)
-// @match        *://www.onlinegdb.com/*
-// @match        *://onlinegdb.com/*
-// @grant        none
-// @run-at       document-idle
-// ==/UserScript==
-```
+1. Install [Tampermonkey](https://www.tampermonkey.net/) (Chrome/Edge/Firefox/Safari/Opera) or [Greasemonkey](https://www.greasespot.net/) (Firefox).
+2. Click the Tampermonkey icon → **Create a new script**.
+3. Delete the default template.
+4. Copy the entire contents of [`scripts/gt-unlock.user.js`](../scripts/gt-unlock.user.js).
+5. Paste it into the editor.
+6. Press `Ctrl+S` to save.
+7. Open any OnlineGDB assignment page — the toolbar appears automatically.
 
-Then paste the content of `content.js` below the header (removing the chrome.storage block).
+### Updating
 
-## Chrome DevTools Snippets (alternative)
+When a new version is released:
+1. Open Tampermonkey → **Dashboard**.
+2. Click on **GT Unlock — OnlineGDB Copy Paste**.
+3. Replace the script content with the new version from `scripts/gt-unlock.user.js`.
+4. Save.
 
-If you use Chrome but don't want to install an extension:
+---
 
-1. Open DevTools (`F12`)
-2. Go to **Sources** > **Snippets** (in the left sidebar)
-3. Click **New snippet**
-4. Paste the script and save it
-5. Right-click the snippet and choose **Run**
+## Option 3: Chrome DevTools Snippets (semi-persistent)
 
-The snippet persists across browser restarts, but you still need to run it manually on each page.
+Chrome can save scripts as "Snippets" that you can run with two clicks:
+
+1. Open Chrome DevTools (`F12`).
+2. Go to **Sources** → **Snippets** (in the left sidebar).
+3. Click **New snippet**.
+4. Name it `GT Unlock`.
+5. Paste the contents of [`scripts/console-script.js`](../scripts/console-script.js).
+6. Save with `Ctrl+S`.
+
+To run it on any OnlineGDB page:
+1. Open DevTools (`F12`).
+2. Press `Ctrl+P`, type `!GT Unlock`, and press `Enter`.
+
+> Snippets persist across browser restarts, but you still need to run it manually on each page.
+
+---
+
+## Keyboard Shortcuts
+
+These work the same in all modes (extension, console, userscript):
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Shift + V` | Paste to Editor |
+| `Ctrl + Shift + B` | Paste to Terminal |
+| `Ctrl + Shift + C` | Copy Output |
+| `Ctrl + Shift + D` | Toggle Debug Mode |
+
+---
+
+## Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| "Clipboard blocked" message | Click the lock icon in the address bar → Allow clipboard for onlinegdb.com |
+| Script stops working after page navigation | Re-paste the script, or use Tampermonkey for auto-injection |
+| Terminal paste not working | Make sure the program is running and waiting for input (Interactive Console mode) |
+| Need detailed logs | Press Ctrl+Shift+D to enable debug mode, then check console |

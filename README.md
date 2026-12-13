@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="icons/icon128.png" alt="GT Unlock Logo" width="100" height="100">
+  <img src="icons/icon128.png" alt="GT Unlock Logo" width="120" height="120">
 </p>
 
 <h1 align="center">GT Unlock — OnlineGDB Copy Paste Extension</h1>
 
 <p align="center">
-  <strong>Unlock copy, paste, and text selection on OnlineGDB assignment pages.</strong>
+  <strong>The most advanced unlock extension for OnlineGDB assignment pages.</strong><br>
+  <sub>Copy questions, paste code to editor, paste input to terminal — with one click or one shortcut.</sub>
 </p>
 
 <p align="center">
@@ -16,14 +17,15 @@
   <a href="#installation"><img src="https://img.shields.io/badge/Vivaldi-supported-red?logo=vivaldi&logoColor=white" alt="Vivaldi"></a>
   <br>
   <img src="https://img.shields.io/badge/Manifest-V3-blue" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/version-1.0.0-green" alt="Version">
+  <img src="https://img.shields.io/badge/version-2.0.0-27ae60" alt="Version">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
-  <img src="https://img.shields.io/badge/size-~15KB-lightgrey" alt="Size">
+  <img src="https://img.shields.io/badge/size-~20KB-lightgrey" alt="Size">
+  <img src="https://img.shields.io/badge/zero-dependencies-orange" alt="Zero Dependencies">
 </p>
 
 <p align="center">
-  <a href="https://github.com/GyaanFlow/gt-unlock-onlinegdb/releases/latest/download/gt-unlock-extension.zip">
-    <img src="https://img.shields.io/badge/⬇️_Download_Extension-Latest_Release-27ae60?style=for-the-badge&logoColor=white" alt="Download">
+  <a href="https://github.com/GyaanFlow/gt-unlock-onlinegdb/releases/latest">
+    <img src="https://img.shields.io/badge/Download_Extension-v2.0.0-27ae60?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik01IDIwaDEzdjJINXYtMnptNy0xOGEuNS41IDAgMCAxIC41LjV2MTBsNC40LTQuNGExIDEgMCAxIDEgMS40IDEuNGwtNiA2YTEgMSAwIDAgMS0xLjQgMGwtNi02YTEgMSAwIDAgMSAxLjQtMS40TDExIDEyLjVWMi41QS41LjUgMCAwIDEgMTEuNSAyaDFaIi8+PC9zdmc+" alt="Download">
   </a>
 </p>
 
@@ -31,36 +33,54 @@
 
 ## The Problem
 
-OnlineGDB is widely used by students for coding assignments, but assignment pages **block everything**:
+OnlineGDB is widely used for coding assignments, but assignment pages **block everything**:
 
-- ❌ Can't select or copy the question text
-- ❌ Can't paste code into the editor
-- ❌ Can't paste input into the terminal
-- ❌ Right-click is disabled
-- ❌ Ctrl+C / Ctrl+V don't work
-
-The site does this using inline event handlers on the `<body>` tag:
+| Blocked Action | How the Site Blocks It |
+|----------------|----------------------|
+| Select text | `onselectstart="return false"` |
+| Copy text | `oncopy="return false"` |
+| Cut text | `oncut="return false"` |
+| Right-click | `oncontextmenu="return false"` |
+| Mouse interaction | `onmousedown="return false"` |
 
 ```html
 <body onmousedown="return false" onselectstart="return false" oncopy="return false" oncut="return false">
 ```
 
-**GT Unlock removes all of these restrictions instantly.**
+**GT Unlock removes all restrictions instantly and permanently — even when the site tries to re-add them.**
 
 ---
 
 ## Features
 
+### Core Unlock
 | Feature | Description |
 |---------|-------------|
-| 🔓 **Text Selection** | Select and copy any text on the question panel |
-| 📋 **Copy Output** | One-click copy of terminal output to clipboard |
-| 📌 **Paste to Editor** | Paste code directly into the solution.sh Ace editor |
-| ⌨️ **Paste to Terminal** | Paste input into the interactive xterm.js terminal |
-| 🎹 **Keyboard Shortcuts** | Ctrl+Shift+C, Ctrl+Shift+V, Ctrl+Shift+B |
-| 🔄 **Auto Re-unlock** | MutationObserver + periodic checks keep it working |
-| ⚡ **Toggle On/Off** | Disable from the popup without uninstalling |
-| 🛡️ **Non-destructive** | Does not break the Ace editor, terminal, or any page functionality |
+| **Text Selection** | Select and copy any text on the question panel |
+| **Copy Output** | One-click copy of terminal output / stdout to clipboard |
+| **Paste to Editor** | Paste code directly into solution.sh Ace editor |
+| **Paste to Terminal** | Paste input into the interactive xterm.js terminal |
+| **Right-Click Menu** | Context menu fully restored |
+| **Ctrl+C on Questions** | Standard copy shortcut works on the question panel |
+
+### Advanced Engine (v2.0.0)
+| Feature | Description |
+|---------|-------------|
+| **8-Method Editor Detection** | Finds Ace editor via DOM, `window.ide`, `window.env`, `ace.edit()`, window property scan, and more |
+| **8-Method Terminal Paste** | `term.paste()`, `_core.handler()`, `_onData.fire()`, `term.write()`, ClipboardEvent, keyboard simulation, char-by-char, stdin fallback |
+| **Deep Iframe Scan** | Recursively searches up to 3 levels of nested iframes |
+| **Iframe Caching** | 2-second TTL cache prevents redundant DOM lookups |
+| **Self-Healing DOM** | Auto-rebuilds toolbar if the page removes it |
+| **Paste Retry Cascade** | Retries paste at 200ms, 400ms, 700ms for slow tab switches |
+| **Clipboard Retry** | 3 attempts with backoff if browser blocks clipboard |
+| **Throttled Observer** | MutationObserver is throttled to prevent CPU spikes |
+| **Page Visibility Hook** | Re-unlocks when you switch back to the tab |
+| **Deep Handler Cleaning** | Strips handlers from wrapper divs, not just `<body>` |
+| **Draggable Toolbar** | Grab the toolbar and move it anywhere on screen |
+| **Session Stats** | Click the green dot to see copy/paste/unlock counts |
+| **Paste History** | Tracks your last 20 paste operations |
+| **Debug Mode** | Ctrl+Shift+D for verbose console logging |
+| **Power User API** | `window.__gtUnlock` — stats, history, debug toggle, re-init, get editor |
 
 ---
 
@@ -68,9 +88,11 @@ The site does this using inline event handlers on the `<body>` tag:
 
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl + Shift + V` | Paste clipboard content into the code editor |
-| `Ctrl + Shift + B` | Paste clipboard content into the terminal |
-| `Ctrl + Shift + C` | Copy the terminal output to clipboard |
+| `Ctrl + Shift + V` | Paste clipboard to code editor (solution.sh) |
+| `Ctrl + Shift + B` | Paste clipboard to interactive terminal |
+| `Ctrl + Shift + C` | Copy terminal output to clipboard |
+| `Ctrl + Shift + D` | Toggle debug mode (verbose console logging) |
+| `Ctrl + C` | Copy selected question text (standard copy, unblocked) |
 
 ---
 
@@ -80,7 +102,7 @@ The site does this using inline event handlers on the `<body>` tag:
 
 **Option 1 — From Releases (recommended):**
 
-Go to the [**Releases**](https://github.com/GyaanFlow/gt-unlock-onlinegdb/releases) page and download `gt-unlock-extension.zip`.
+Go to [**Releases**](https://github.com/GyaanFlow/gt-unlock-onlinegdb/releases/latest) and download `gt-unlock-extension-v2.0.0.zip`.
 
 **Option 2 — Clone the repo:**
 
@@ -93,116 +115,159 @@ git clone https://github.com/GyaanFlow/gt-unlock-onlinegdb.git
 <details>
 <summary><strong>Google Chrome</strong></summary>
 
-1. Extract the `.zip` file to a folder on your computer.
+1. Extract the `.zip` file to a permanent folder.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on **Developer mode** (toggle in the top-right).
 4. Click **Load unpacked**.
 5. Select the extracted folder (the one with `manifest.json`).
 6. Pin the extension from the puzzle piece icon in the toolbar.
-7. Open any OnlineGDB assignment page — the buttons appear at the bottom-right.
+7. Open any OnlineGDB assignment page — the floating toolbar appears at the bottom-right.
 
 </details>
 
 <details>
 <summary><strong>Microsoft Edge</strong></summary>
 
-1. Extract the `.zip` file to a folder.
+1. Extract the `.zip` file to a permanent folder.
 2. Go to `edge://extensions`.
-3. Turn on **Developer mode** (bottom-left).
-4. Click **Load unpacked** and select the folder.
-5. Pin the extension if needed.
+3. Turn on **Developer mode** (bottom-left sidebar).
+4. Click **Load unpacked** and select the extracted folder.
+5. Pin the extension from the toolbar.
 
 </details>
 
 <details>
 <summary><strong>Brave</strong></summary>
 
-1. Extract the `.zip` file to a folder.
+1. Extract the `.zip` file to a permanent folder.
 2. Go to `brave://extensions`.
 3. Turn on **Developer mode** (top-right).
-4. Click **Load unpacked** and select the folder.
+4. Click **Load unpacked** and select the extracted folder.
 
 </details>
 
 <details>
-<summary><strong>Opera</strong></summary>
+<summary><strong>Opera / Vivaldi</strong></summary>
 
-1. Extract the `.zip` file to a folder.
-2. Go to `opera://extensions`.
-3. Turn on **Developer mode** (top-right).
-4. Click **Load unpacked** and select the folder.
-5. If Opera asks to allow the extension, confirm it.
-
-</details>
-
-<details>
-<summary><strong>Vivaldi</strong></summary>
-
-1. Extract the `.zip` file to a folder.
-2. Go to `vivaldi://extensions`.
+1. Extract the `.zip` file to a permanent folder.
+2. Go to `opera://extensions` or `vivaldi://extensions`.
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and select the folder.
+4. Click **Load unpacked** and select the extracted folder.
+5. Opera may ask to allow the extension — confirm it.
 
 </details>
 
-> **Tip:** Keep the extracted folder in a permanent location. If you delete or move it, the extension will stop working and you'll need to load it again.
+> **Important:** Keep the extracted folder in a permanent location. If you delete or move it, the extension stops working and you'll need to load it again.
 
 ---
 
 ## How to Use
 
-### Copy Question Text
+### 1. Copy Question Text
 
-Just select text on the assignment question panel (left side) with your mouse and press `Ctrl+C`. The site's copy-block is removed, so normal copy works.
+Select text on the assignment question panel (left side) with your mouse and press `Ctrl+C`. The site's copy-block is removed, so normal copy works everywhere.
 
-### Paste Code into Editor
+### 2. Paste Code into Editor
 
-1. Copy your code from wherever you wrote it (VS Code, Notepad, another tab).
-2. Click the **solution.sh** tab (or whichever file you need).
-3. Click the **Paste to Editor** button at the bottom-right, or press `Ctrl+Shift+V`.
-4. Your code appears in the editor, ready to run.
+1. Copy your code from wherever you wrote it.
+2. Click **Paste to Editor** on the floating toolbar, or press `Ctrl+Shift+V`.
+3. The extension auto-clicks the **solution.sh** tab and pastes your code.
 
-> The extension auto-clicks the solution.sh tab if it isn't active. If the editor already has code, the pasted content replaces it.
+> If the editor has placeholder text ("Write your code here"), it gets replaced. If there's existing code, the new code is appended.
 
-### Paste Input into Terminal
+### 3. Paste Input into Terminal
 
 1. Click **Run** so the program starts and the terminal is waiting for input.
 2. Copy the input you want to provide.
 3. Click **Paste to Terminal**, or press `Ctrl+Shift+B`.
 
-### Copy Output
+> The paste uses up to 8 different methods to find a working path into the terminal.
+
+### 4. Copy Output
 
 1. Run your program.
 2. After it finishes, click **Copy Output**, or press `Ctrl+Shift+C`.
-3. The terminal output is copied to your clipboard.
+3. The terminal output / stdout is copied to your clipboard.
 
 ---
 
 ## How It Works
 
-The extension uses a content script (`content.js`) that runs on every OnlineGDB page. Here's what it does:
+```
+OnlineGDB Page (outer)
+   |
+   |-- [1] Remove inline handlers (onmousedown, oncopy, etc.)
+   |-- [2] Inject user-select CSS
+   |-- [3] Register capture-phase event interceptors
+   |
+   +-- <iframe> (editor/terminal)
+         |
+         |-- [4] Same handler removal + CSS injection
+         |-- [5] Ace Editor detection (8 methods)
+         |-- [6] xterm.js terminal detection (8 methods)
+         |
+         +-- Self-healing loop (every 4s)
+               |-- Re-strips handlers if site re-adds them
+               |-- Re-builds toolbar if DOM wipes it
+               |-- Watches for new iframes (MutationObserver)
+```
 
-1. **Removes inline blockers** — strips `onmousedown`, `onselectstart`, `oncopy`, `oncut` etc. from the `<body>` and `<html>` elements on both the outer page and the inner iframe.
+### Detection Methods
 
-2. **Injects CSS** — adds `user-select: auto !important` to all elements except the Ace editor and xterm terminal, so they keep working normally.
+**Ace Editor (8 methods):**
+1. Visible `.ace_editor` DOM elements with `.env.editor`
+2. Any `.ace_editor` element (hidden included)
+3. `window.ide.editor_N` numbered editors
+4. `window.env.editor`
+5. `window.editor` direct reference
+6. `ace.edit()` on known element IDs
+7. Full window property scan for ace-like objects
+8. `ace.edit()` on any visible ace class element
 
-3. **Capture-phase event listeners** — intercepts blocked events at the capture phase and stops their propagation before the site's handlers can fire. Carefully skips Ace editor, xterm, and form elements.
-
-4. **Ace Editor detection** — uses 6 different methods to find the Ace editor instance inside the iframe (DOM elements, `window.ide`, `window.env.editor`, `ace.edit()` etc.) for reliable paste.
-
-5. **xterm.js integration** — pastes into the terminal using `term.paste()`, `_core.handler()`, `_onData.fire()`, ClipboardEvent dispatch, or char-by-char fallback.
-
-6. **Self-healing** — a MutationObserver and periodic interval re-apply the unlock if the site dynamically re-adds blockers.
+**Terminal (8 methods):**
+1. `term.paste()` — xterm.js native paste API
+2. `term._core.handler()` — core write handler
+3. `term._core._onData.fire()` — older xterm versions
+4. `term.write()` — direct write method
+5. ClipboardEvent dispatch on helper textarea
+6. Keyboard event simulation (keypress per character)
+7. Character-by-character via `_core.handler()`
+8. Stdin textarea fallback (non-interactive mode)
 
 ---
 
 ## Extension Popup
 
-The popup gives you a quick toggle and shortcut reference:
+The popup gives you quick controls and reference:
 
 - **Green dot** = active, **Red dot** = paused
 - Toggle the switch to pause/resume without uninstalling
-- All keyboard shortcuts listed for quick reference
+- All keyboard shortcuts listed including Debug mode
+- Complete feature list showing what's active
+
+---
+
+## Power User API
+
+Open the browser console on any OnlineGDB page and use:
+
+```javascript
+// see copy/paste/unlock stats for this session
+window.__gtUnlock.stats()
+
+// see last 20 paste operations (text preview, target, timestamp)
+window.__gtUnlock.history()
+
+// toggle debug mode (verbose console logging)
+window.__gtUnlock.debug(true)
+window.__gtUnlock.debug(false)
+
+// force re-init (re-unlock + rebuild toolbar)
+window.__gtUnlock.reInit()
+
+// get the current Ace editor instance
+window.__gtUnlock.getEditor()
+```
 
 ---
 
@@ -210,34 +275,53 @@ The popup gives you a quick toggle and shortcut reference:
 
 ```
 gt-unlock-onlinegdb/
-├── manifest.json        # Chrome Extension Manifest V3 config
-├── content.js           # Main content script — all the unlock logic
-├── popup.html           # Extension popup UI
-├── popup.js             # Popup toggle logic
+├── manifest.json          # Chrome Extension Manifest V3 config
+├── content.js             # Main content script (~985 lines) — all unlock logic
+├── popup.html             # Extension popup UI (dark theme)
+├── popup.js               # Popup toggle logic
 ├── icons/
-│   ├── icon16.png       # Toolbar icon
-│   ├── icon48.png       # Extensions page icon
-│   └── icon128.png      # Chrome Web Store / large icon
+│   ├── icon16.png         # Toolbar icon
+│   ├── icon48.png         # Extensions page icon
+│   └── icon128.png        # Chrome Web Store / large icon
+├── scripts/
+│   ├── console-script.js  # Standalone console script (Firefox/any browser)
+│   └── gt-unlock.user.js  # Tampermonkey/Greasemonkey userscript
+├── dist/
+│   └── gt-unlock-extension-v2.0.0.zip  # Extension-only zip for releases
 ├── docs/
-│   └── CONSOLE_SCRIPT.md   # Standalone console script for Firefox users
-├── LICENSE              # MIT License
-├── CHANGELOG.md         # Version history
-└── README.md            # This file
+│   └── CONSOLE_SCRIPT.md  # Console script guide + Tampermonkey setup
+├── LICENSE                # MIT License
+├── CHANGELOG.md           # Version history
+├── CONTRIBUTING.md        # Contribution guide
+├── SECURITY.md            # Security & permissions documentation
+└── README.md              # This file
 ```
 
 ---
 
 ## For Firefox Users
 
-Firefox does not support Chrome Manifest V3 extensions directly. As an alternative, you can use the standalone console script:
+Firefox does not support Chrome Manifest V3 extensions directly. You have three options:
+
+### Option 1: Console Script (quickest)
 
 1. Open the OnlineGDB assignment page.
-2. Press `F12` to open Developer Tools.
-3. Go to the **Console** tab.
-4. Paste the script from [`docs/CONSOLE_SCRIPT.md`](docs/CONSOLE_SCRIPT.md) and press Enter.
-5. The buttons will appear at the bottom-right.
+2. Press `F12` to open Developer Tools → **Console** tab.
+3. Paste the script from [`scripts/console-script.js`](scripts/console-script.js) and press Enter.
+4. The toolbar appears at the bottom-right.
 
-> You need to do this on every page refresh. For a persistent solution, use a userscript manager like [Tampermonkey](https://www.tampermonkey.net/) or [Greasemonkey](https://www.greasespot.net/).
+> You need to do this on every page refresh.
+
+### Option 2: Tampermonkey/Greasemonkey (persistent)
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) for Firefox.
+2. Create a new script.
+3. Replace the default content with [`scripts/gt-unlock.user.js`](scripts/gt-unlock.user.js).
+4. Save — it runs automatically on every OnlineGDB page.
+
+### Option 3: Chrome DevTools Snippets
+
+See [`docs/CONSOLE_SCRIPT.md`](docs/CONSOLE_SCRIPT.md) for instructions on saving as a DevTools Snippet.
 
 ---
 
@@ -245,21 +329,29 @@ Firefox does not support Chrome Manifest V3 extensions directly. As an alternati
 
 | Issue | Fix |
 |-------|-----|
-| Buttons don't show up | Check the extension is enabled in the popup (green dot). Refresh the page. |
-| Paste to Editor does nothing | Browser may need clipboard permission — click Allow when prompted. Make sure you copied something first. |
-| Paste to Terminal not working | The terminal paste only works when a program is running and waiting for input. Click Run first. |
-| Extension disappeared after restart | Chrome may remove unpacked extensions on update. Go to `chrome://extensions` and Load unpacked again. |
-| "Cannot read properties of null" in console | The iframe hasn't loaded yet. Wait a few seconds and try again, or refresh the page. |
+| Buttons don't show up | Check the extension is enabled in the popup (green dot). Refresh the page. Wait 3-5 seconds for iframe to load. |
+| Paste to Editor does nothing | Browser may need clipboard permission — click Allow when prompted. Make sure you copied something. Try clicking the solution.sh tab manually first. |
+| Paste to Terminal not working | Terminal paste only works when a program is running and waiting for input. Click **Run** first. Use Interactive Console mode. |
+| Clipboard blocked by browser | Click the lock/shield icon in the address bar → Allow clipboard access for onlinegdb.com. |
+| Extension disappeared after Chrome update | Chrome removes unpacked extensions on update. Go to `chrome://extensions` → Load unpacked again. |
+| "Cannot read properties of null" | The iframe hasn't loaded yet. Wait a few seconds and retry, or refresh the page. |
+| Toolbar is in the way | The toolbar is draggable — click and drag it to any position on screen. |
+| Need to debug | Press `Ctrl+Shift+D` to enable debug mode. Open console (`F12`) to see verbose logs. |
 
 ---
 
 ## Privacy & Safety
 
-- 🔒 **No data collection** — the extension does not send any data anywhere.
-- 🔒 **No network requests** — everything runs locally in your browser.
-- 🔒 **No tracking** — no analytics, no telemetry, no cookies.
-- 🔒 **Open source** — read every line of `content.js` to see exactly what it does.
-- 🔒 **Minimal permissions** — only `activeTab`, `clipboardRead`, `clipboardWrite`, `storage`.
+This extension is designed with privacy as a core principle:
+
+- **No data collection** — the extension does not send any data anywhere
+- **No network requests** — everything runs locally in your browser
+- **No tracking** — no analytics, no telemetry, no cookies
+- **Open source** — read every line of code to see exactly what it does
+- **Minimal permissions** — only `activeTab`, `clipboardRead`, `clipboardWrite`, `storage`
+- **No remote code** — zero dependencies, no CDN loads, no external scripts
+
+See [SECURITY.md](SECURITY.md) for a detailed breakdown of each permission.
 
 ---
 
@@ -269,11 +361,11 @@ Contributions are welcome! If you find a bug or want to add a feature:
 
 1. Fork this repo
 2. Create a branch (`git checkout -b fix/your-fix`)
-3. Commit your changes (`git commit -m "fix: describe what you fixed"`)
-4. Push to the branch (`git push origin fix/your-fix`)
+3. Commit your changes
+4. Push to the branch
 5. Open a Pull Request
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for coding style and guidelines.
 
 ---
 
@@ -285,7 +377,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
 
 ---
 
@@ -299,5 +391,5 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 ---
 
 <p align="center">
-  <sub>If this helped you, give it a ⭐ — it means a lot!</sub>
+  <sub>If this helped you, give it a <b>Star</b> — it means a lot!</sub>
 </p>
