@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "GT Unlock — OnlineGDB Copy Paste",
+  "version": "1.0.0",
+  "description": "Unlock copy, paste, and text selection on OnlineGDB assignment pages. Paste to editor & terminal with one click.",
+  "permissions": ["activeTab", "clipboardRead", "clipboardWrite", "storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.onlinegdb.com/*",
+        "*://onlinegdb.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
